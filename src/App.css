@@ -1,6 +1,6 @@
 /*
-  Utilizov ariables para poder tocar 
-  todos los grosores con más facilidad
+  He usado variables para poder cambiar los tamaños
+  de todas las casillas desde un solo sitio.
 */
 
 .postal {
@@ -11,17 +11,14 @@
   --radio-rama: 10px;
   --luz-ancho: 22px;
   --luz-alto: 16px;
-  --maceta-ancho: 40px;
 
   width: min(100%, 360px);
   min-height: 100vh;
   margin: auto;
   padding: 14px 14px 28px;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #f8f9fa;
 }
 
 h1 {
@@ -31,82 +28,70 @@ h1 {
   white-space: nowrap;
 }
 
-.arbol {
+/* El lienzo junta el árbol, el tronco y la maceta uno debajo de otro */
+.lienzo,
+.arbol,
+.tronco,
+.maceta {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: var(--separacion-rama);
 }
 
+/* Cada fila la centro, así el árbol sale en forma de triángulo solo */
 .fila {
   display: flex;
   justify-content: center;
   gap: var(--separacion-rama);
 }
 
-.rama {
+/* Todas las casillas comparten tamaño, borde y esquinas */
+.pixel {
+  flex-shrink: 0;
   width: var(--rama-ancho);
   height: var(--rama-alto);
-  margin-bottom: var(--separacion-rama);
-  border: var(--borde-rama) solid #269d4b;
+  border: var(--borde-rama) solid;
   border-radius: var(--radio-rama);
+}
+
+.rama {
+  border-color: #269d4b;
   background: #a9efb6;
   display: grid;
   place-items: center;
-  box-sizing: border-box;
 }
 
+/* Las luces cogen su color de la variable --color-luz que pongo desde React */
 .luz {
   width: var(--luz-ancho);
   height: var(--luz-alto);
   border: var(--borde-rama) solid #269d4b;
   border-radius: 5px;
-  background: #f4ed9a;
+  background: var(--color-luz);
   opacity: 0.18;
-  transition: opacity 250ms, box-shadow 250ms;
+  transition: opacity 250ms, box-shadow 250ms, background 300ms;
 }
 
+/* Cuando están encendidas les doy brillo con una sombra del mismo color */
 .luz.encendida {
   opacity: 1;
-  box-shadow: 0 0 12px #ffe45e;
+  box-shadow: 0 0 12px var(--color-luz);
 }
 
-.tronco,
-.maceta {
-  display: grid;
-  grid-template-columns: repeat(2, var(--rama-ancho));
-  gap: var(--separacion-rama);
-}
-
-.tronco {
-  margin-top: 0;
-}
-
-.tronco span,
-.maceta span {
-  height: var(--rama-alto);
-  border-radius: var(--radio-rama);
-}
-
-.tronco span {
-  border: 2px solid #927467;
+.tronco .pixel {
+  border-color: #927467;
   background: #eadbd5;
 }
 
-.maceta {
-  grid-template-columns: repeat(4, var(--maceta-ancho));
-  gap: var(--separacion-rama);
-  margin-top: var(--separacion-rama);
-}
-
-.maceta span {
-  width: var(--maceta-ancho);
+.maceta .pixel {
+  border-color: #171717;
   background: #171717;
 }
 
 button {
   width: min(100%, 252px);
   min-height: 52px;
-  margin-top: auto;
+  margin-top: 24px;
   border: 2px solid #269d4b;
   border-radius: 15px;
   background: #ffeb91;
