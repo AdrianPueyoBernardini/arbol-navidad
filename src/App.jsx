@@ -7,7 +7,7 @@ import Maceta from './componentes/Maceta'
 function App() {
   // Aquí guardo si las luces están encendidas o no.
   // Lo he puesto en App porque el botón está aquí y el árbol lo necesita.
-  const [encendido, setEncendido] = useState(true)
+  const [encendido, setEncendido] = useState(false)
 
   return (
     <main className="postal">
