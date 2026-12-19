@@ -1,16 +1,33 @@
-# React + Vite
+# Árbol de Navidad
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+He hecho una postal navideña con React y Vite. Tiene un árbol de Navidad dibujado con casillas, como si fuera pixel art, y unas luces que cambian de color.
 
-Currently, two official plugins are available:
+## Cómo lo he organizado
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+He separado el dibujo en tres componentes:
 
-## React Compiler
+- **Arbol**: son 6 filas y cada fila tiene una casilla más que la anterior. Como centro las filas, el árbol sale en forma de triángulo.
+- **Tronco**: son 4 filas de 2 casillas marrones.
+- **Maceta**: son 2 filas de 4 casillas negras.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+En `App.jsx` junto los tres componentes y pongo el título y el botón.
 
-## Expanding the ESLint configuration
+## Cómo funcionan las luces
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- He puesto los colores de las luces en un array.
+- Uso un contador (`paso`) que sube de 1 en 1 cada medio segundo.
+- Cada luz coge su color con el resto (`%`): `colores[(numeroLuz + paso) % colores.length]`. Así cada luz va pasando al siguiente color y parece que las luces se mueven por el árbol.
+
+## El botón "Magia"
+
+En `App.jsx` guardo con `useState` si las luces están encendidas o no. Al pulsar el botón cambio ese estado:
+
+- Si están encendidas, brillan y cambian de color.
+- Si están apagadas, se quedan casi transparentes y dejan de cambiar.
+
+## Cómo arrancarlo
+
+```bash
+npm install
+npm run dev
+```

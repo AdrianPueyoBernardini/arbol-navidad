@@ -1,8 +1,14 @@
 function Tronco() {
-  //Aquí pongo el tronco con un simple array de 8 elementos, que se renderizan como 8 <span>
+  // El tronco lo he hecho con 4 filas de 2 casillas marrones.
+  // Le pongo aria-hidden porque es solo decoración.
   return (
     <div className="tronco" aria-hidden="true">
-      {Array.from({ length: 8 }, (_, i) => <span key={i} />)}
+      {Array.from({ length: 4 }, (_, fila) => (
+        <div className="fila" key={fila}>
+          <span className="pixel" />
+          <span className="pixel" />
+        </div>
+      ))}
     </div>
   )
 }
